@@ -1,0 +1,108 @@
+@import url('https://fonts.googleapis.com/css2?family=Caveat:wght@500&family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  font-family: 'Inter', sans-serif;
+  color: #1a1a1a;
+  background: #faf6f2;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  --paper: #faf6f2;
+  --paper-strong: #f4ece6;
+  --blush: #e8d5ce;
+  --blush-deep: #d8b8ae;
+  --ink: #1a1a1a;
+  --muted: #6b5e58;
+  --line: #eae0d8;
+  --line-strong: #d4c3ba;
+  --accent: #9b6d60;
+  --sage: #dfe9df;
+  --sage-dark: #55705a;
+  --gold: #bd8c3d;
+}
+
+.theme-minimal {
+  --paper: #f7f7f5;
+  --paper-strong: #eeeeeb;
+  --blush: #d9d9d3;
+  --blush-deep: #b8b8b0;
+  --ink: #171717;
+  --muted: #626262;
+  --line: #deded9;
+  --line-strong: #babbb4;
+  --accent: #555550;
+  --sage: #e0e5df;
+  --sage-dark: #4f6053;
+  --gold: #7d6f4f;
+}
+
+.theme-pink {
+  --paper: #fff6f6;
+  --paper-strong: #fff0f0;
+  --blush: #e8bfc2;
+  --blush-deep: #d29da2;
+  --ink: #3c2528;
+  --muted: #775d60;
+  --line: #f0dfe0;
+  --line-strong: #ddbdc0;
+  --accent: #a35963;
+  --sage: #e2eee7;
+  --sage-dark: #4e725d;
+  --gold: #b17b42;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; min-width: 320px; background: var(--paper); }
+button, input, textarea, select { font: inherit; }
+button { cursor: pointer; }
+button:disabled { cursor: default; }
+
+@layer components {
+  .nav-link { @apply text-xs font-semibold text-[var(--muted)] transition hover:text-[var(--ink)]; }
+  .eyebrow { @apply text-[10px] font-bold uppercase tracking-[0.2em] text-[var(--accent)]; }
+  .section-title { @apply mt-3 font-display text-4xl leading-[0.98] tracking-[-0.04em] text-[var(--ink)] md:text-5xl; }
+  .section-title em { @apply font-display font-normal text-[var(--accent)]; }
+  .field-label { @apply block text-xs font-semibold text-[var(--ink)]; }
+  .field-label input, .field-label textarea, .field-label select { @apply mt-2 block w-full rounded-xl border border-[var(--line)] bg-[var(--paper)] px-3.5 py-3 text-sm font-normal text-[var(--ink)] outline-none transition placeholder:text-[var(--muted)] focus:border-[var(--ink)] focus:ring-1 focus:ring-[var(--ink)]; }
+  .field-label textarea { resize: vertical; }
+  .number-dot { @apply flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-white text-[11px] font-bold text-[var(--accent)]; }
+  .calendar-day { @apply aspect-square rounded-full text-sm font-semibold text-[var(--ink)] transition hover:bg-[var(--blush)]; }
+  .calendar-day-selected { @apply bg-[var(--ink)] text-white hover:bg-[var(--ink)]; }
+  .time-pill { @apply rounded-full border border-[var(--line)] px-4 py-2.5 text-xs font-semibold text-[var(--ink)] transition hover:border-[var(--ink)] hover:bg-[var(--paper)]; }
+  .time-pill-selected { @apply border-[var(--ink)] bg-[var(--ink)] text-white hover:bg-[var(--ink)]; }
+  .filter-pill { @apply rounded-full border border-transparent px-4 py-2 text-xs font-semibold text-[var(--muted)] transition hover:border-[var(--line-strong)] hover:text-[var(--ink)]; }
+  .filter-pill-active { @apply border-[var(--ink)] bg-[var(--ink)] text-white; }
+  .footer-label { @apply text-[10px] font-bold uppercase tracking-[0.2em] text-white/50; }
+  .stat-card { @apply flex min-h-[96px] flex-col justify-between rounded-2xl border border-[var(--line)] bg-white p-4 text-[var(--accent)]; }
+  .stat-card strong { @apply font-display text-3xl leading-none text-[var(--ink)]; }
+  .stat-card span { @apply text-[10px] font-bold uppercase tracking-[0.1em] text-[var(--muted)]; }
+  .owner-tab { @apply whitespace-nowrap border-b-2 border-transparent px-5 py-3 text-sm font-semibold text-[var(--muted)] transition hover:text-[var(--ink)]; }
+  .owner-tab-active { @apply border-[var(--ink)] text-[var(--ink)]; }
+  .status { @apply rounded-full px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.08em]; }
+  .status-pending { @apply bg-[#fff0ce] text-[#8b681a]; }
+  .status-confirmed { @apply bg-[var(--sage)] text-[var(--sage-dark)]; }
+  .status-rescheduled { @apply bg-[var(--blush)] text-[var(--ink)]; }
+  .status-blocked { @apply bg-[#ece9e7] text-[var(--muted)]; }
+  .action-button { @apply inline-flex items-center gap-1.5 rounded-full border border-[var(--line)] px-3 py-2 text-[11px] font-semibold text-[var(--muted)] transition hover:border-[var(--ink)] hover:text-[var(--ink)]; }
+  .action-button-dark { @apply border-[var(--ink)] bg-[var(--ink)] text-white hover:bg-[var(--accent)] hover:text-white; }
+  .action-button-danger { @apply hover:border-red-200 hover:bg-red-50 hover:text-red-700; }
+  .owner-field-label { @apply block text-xs font-semibold text-white/75; }
+  .owner-field-label input { @apply mt-2 block w-full rounded-xl border border-white/15 bg-white/10 px-3.5 py-3 text-sm text-white outline-none focus:border-white/60; }
+  .field-input { @apply rounded-xl border border-[var(--line)] bg-[var(--paper)] px-3.5 py-3 text-sm outline-none focus:border-[var(--ink)]; }
+  .empty-state { @apply flex flex-col items-center justify-center rounded-2xl border border-dashed border-[var(--line-strong)] bg-white p-12 text-center text-[var(--muted)]; }
+  .empty-state p { @apply mt-4 text-sm font-semibold text-[var(--ink)]; }
+  .empty-state span { @apply mt-1 text-xs; }
+}
+
+.font-display { font-family: 'Playfair Display', serif; }
+.font-sans { font-family: 'Inter', sans-serif; }
+
+::selection { background: var(--blush-deep); color: var(--ink); }
+
+@media (max-width: 640px) {
+  .section-title { font-size: 2.45rem; }
+}
